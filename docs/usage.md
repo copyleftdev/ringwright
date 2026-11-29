@@ -63,3 +63,36 @@ ringwright serve --stop
 ```
 
 The server bounds concurrent geometry workers and caches builds. Document stores remain the record of committed revisions.
+
+## Edit one dimension in the viewer
+
+File and OBJ viewing stay read-only. Open a separate local edit window with an
+explicit CLI, store, document, base, backend, driving parameter, and nonempty
+JSON array of checks. For example, with the default Truck build:
+
+```sh
+cargo build -p ringwright -p ringwright-view
+target/debug/ringwright --store ./.ringwright --backend truck init plate --revision 17
+cat > plate-checks.json <<'JSON'
+[
+  {"kind":"valid_solid","body":"plate.body"},
+  {"kind":"min_hole_edge_clearance","pattern":"plate.holes",
+   "boundary":"plate.outer_profile","at_least":5,"unit":"mm"}
+]
+JSON
+target/debug/ringwright-view --edit target/debug/ringwright ./.ringwright \
+    plate r17 truck plate.width plate-checks.json
+```
+
+Try **140 mm**, then select **Preview**. The window draws the candidate mesh,
+shows the change and check evidence, and enables **Apply** only once a passing
+candidate is displayed. At **94 mm** the clearance check fails and Apply stays
+disabled. Editing the value or cancelling discards the reviewed candidate.
+A simultaneous edit can make the candidate stale; **Reload HEAD** then
+**Preview** again. If a commit is unconfirmed, **Retry Apply** repeats only the
+same request. Closing before Apply does not write a revision. Once Apply has
+started, the window waits for its result before closing.
+
+This mode sends transactions to the local CLI, does not follow the document's
+shared scene file, and does not edit from face picks. The preview is a review
+mesh; check evidence comes from the engine, not the viewport.

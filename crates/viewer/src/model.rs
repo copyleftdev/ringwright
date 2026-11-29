@@ -183,8 +183,7 @@ pub fn grid(plane: Plane, center: V3, radius: f32) -> Vec<f32> {
     out
 }
 
-/// Reads a scene file, or a Wavefront OBJ mesh.
-pub fn load(path: &Path) -> Result<Model, String> {
+fn read_bytes(path: &Path) -> Result<Vec<u8>, String> {
     let mut bytes = Vec::new();
     std::fs::File::open(path)
         .and_then(|f| f.take(FILE_BYTES_MAX + 1).read_to_end(&mut bytes))
@@ -192,12 +191,35 @@ pub fn load(path: &Path) -> Result<Model, String> {
     if u64::try_from(bytes.len()).map_or(true, |n| n > FILE_BYTES_MAX) {
         return Err(format!("{} is larger than the viewer reads", path.display()));
     }
+    Ok(bytes)
+}
+
+fn obj(bytes: Vec<u8>, title: &str) -> Result<Scene, String> {
+    let text = String::from_utf8(bytes).map_err(|_| "the OBJ file is not text".to_string())?;
+    let mesh: Mesh = review::parse_obj(&text)?;
+    Ok(Scene::of(title, &mesh, &[], None))
+}
+
+/// Hash and parse the same bytes. The editable window never follows this path.
+pub fn verified_obj(path: &Path, digest: &str, title: &str) -> Result<Model, String> {
+    let bytes = read_bytes(path)?;
+    if ringwright_core::digest::sha256_hex(&bytes) != digest {
+        return Err("candidate mesh digest does not match".into());
+    }
+    let scene = obj(bytes, title)?;
+    if scene.triangles.is_empty() {
+        return Err("candidate has no geometry to review".into());
+    }
+    Ok(build(&scene))
+}
+
+/// Reads a scene file, or a Wavefront OBJ mesh.
+pub fn load(path: &Path) -> Result<Model, String> {
+    let bytes = read_bytes(path)?;
     let is_obj = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("obj"));
     let scene = if is_obj {
-        let text = String::from_utf8(bytes).map_err(|_| "the OBJ file is not text".to_string())?;
-        let mesh: Mesh = review::parse_obj(&text)?;
         let title = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-        Scene::of(&title, &mesh, &[], None)
+        obj(bytes, &title)?
     } else {
         view::decode(&bytes)?
     };
