@@ -1,10 +1,12 @@
 # Using Ringwright
 
-## Transactions
+## Make a change, then save it
 
-`init plate --revision 1` creates a built-in example. `create NAME` starts an empty document at r1. Run `schema` to discover the JSON feature and check vocabulary.
+Start with `init plate --revision 1` to explore a ready-made part, or use `create NAME` to begin an empty document at revision r1. Run `schema` when you need the supported features, checks, and JSON format.
 
-A transaction names a document and base revision, operations, and checks. `dry-run FILE` evaluates it without changing the head. Review the returned evidence before passing its candidate digest to `commit`. The base revision protects against stale edits; the key makes a repeated commit idempotent. `export` returns the artifact location in JSON.
+A transaction is a JSON description of the change you want to make. It names your part, the revision you are editing, the operations to apply, and the checks to run.
+
+`dry-run FILE` lets you try that change before saving it. Read the check results, then pass the preview’s identifier (its candidate digest) to `commit`. The base revision prevents you from accidentally applying an edit to an out-of-date part. The commit key lets you safely retry the same request without saving the change twice. Use `export` to create a file; its JSON response tells you where that file was written.
 
 The root README walks through [a complete transaction](../examples/widen-plate.json). The showcase has larger creation transactions under `site/public/downloads/`. For example:
 
@@ -35,7 +37,7 @@ Image rendering still requires a compatible graphics environment. `RINGWRIGHT_VI
 
 ## MCP
 
-Start the stdio server with `ringwright mcp`. For a client using an `mcpServers` configuration, adapt this example to your installation:
+MCP (Model Context Protocol) lets a compatible AI assistant call Ringwright’s tools. Start the server with `ringwright mcp`, or let your client start it for you. For a client using an `mcpServers` configuration, replace the example paths below with your installed binary and the folder where you want to keep your parts:
 
 ```json
 {
