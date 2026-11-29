@@ -101,6 +101,9 @@ pub struct Editor {
     pub picked: Option<Hit>,
     /// Set when `picked` changes, for whoever records it to clear.
     pub pick_changed: bool,
+    /// The right panel's readouts: how tall they are together, how much of
+    /// that the window shows, and how far down they are scrolled.
+    right_reach: [f32; 3],
 }
 
 /// A flat rounded button `width` wide. `on` draws it in the chosen colour.
@@ -202,6 +205,7 @@ impl Editor {
             aspects: [1.0; 4],
             picked: None,
             pick_changed: false,
+            right_reach: [0.0; 3],
         }
     }
 
@@ -415,38 +419,47 @@ impl Editor {
     fn right(&mut self, ctx: &egui::Context) {
         let side = egui::SidePanel::right("right").exact_width(RIGHT_WIDTH).resizable(false);
         side.frame(panel()).show(ctx, |ui| {
-            if let Some(edit) = &mut self.edit {
-                heading(ui, "Edit Dimension");
-                edit.panel(ui);
-            }
-            let m = &self.model;
-            heading(ui, "Scene");
-            field(ui, "Body", &m.title);
-            field(ui, "Triangles", &m.triangles.to_string());
-            field(ui, "Edges", &m.edges.to_string());
-            self.face(ui);
-            let m = &self.model;
-            heading(ui, "Extent");
-            let size = sub(m.high, m.low);
-            for (axis, name) in ["X", "Y", "Z"].iter().enumerate() {
-                field(ui, &format!("Size {name}"), &format!("{:.3}", size[axis]));
-            }
-            for (axis, name) in ["X", "Y", "Z"].iter().enumerate() {
-                field(ui, name, &format!("{:.2} .. {:.2}", m.low[axis], m.high[axis]));
-            }
-            heading(ui, "Camera");
-            let camera = &self.views[self.active].camera;
-            field(ui, "Turn", &format!("{:.1}", camera.yaw.to_degrees()));
-            field(ui, "Tilt", &format!("{:.1}", camera.pitch.to_degrees()));
-            field(ui, "Distance", &format!("{:.2}", camera.distance));
-            let kind = if camera.parallel { "parallel" } else { "perspective" };
-            field(ui, "Lens", kind);
-            heading(ui, "Grid");
-            field(ui, "Spacing", &format!("{}", grid_step(m.radius)));
-            heading(ui, "File");
-            field(ui, "Follows", if self.edit.is_some() { "off" } else { "on" });
-            field(ui, "Reloads", &self.reloads.to_string());
+            // In a short window the readouts are taller than the panel: they scroll, so that
+            // the last of them can always be reached.
+            let all = egui::ScrollArea::vertical().auto_shrink([false, false]);
+            let shown = all.show(ui, |ui| self.readouts(ui));
+            self.right_reach =
+                [shown.content_size.y, shown.inner_rect.height(), shown.state.offset.y];
         });
+    }
+
+    fn readouts(&mut self, ui: &mut Ui) {
+        if let Some(edit) = &mut self.edit {
+            heading(ui, "Edit Dimension");
+            edit.panel(ui);
+        }
+        let m = &self.model;
+        heading(ui, "Scene");
+        field(ui, "Body", &m.title);
+        field(ui, "Triangles", &m.triangles.to_string());
+        field(ui, "Edges", &m.edges.to_string());
+        self.face(ui);
+        let m = &self.model;
+        heading(ui, "Extent");
+        let size = sub(m.high, m.low);
+        for (axis, name) in ["X", "Y", "Z"].iter().enumerate() {
+            field(ui, &format!("Size {name}"), &format!("{:.3}", size[axis]));
+        }
+        for (axis, name) in ["X", "Y", "Z"].iter().enumerate() {
+            field(ui, name, &format!("{:.2} .. {:.2}", m.low[axis], m.high[axis]));
+        }
+        heading(ui, "Camera");
+        let camera = &self.views[self.active].camera;
+        field(ui, "Turn", &format!("{:.1}", camera.yaw.to_degrees()));
+        field(ui, "Tilt", &format!("{:.1}", camera.pitch.to_degrees()));
+        field(ui, "Distance", &format!("{:.2}", camera.distance));
+        let kind = if camera.parallel { "parallel" } else { "perspective" };
+        field(ui, "Lens", kind);
+        heading(ui, "Grid");
+        field(ui, "Spacing", &format!("{}", grid_step(m.radius)));
+        heading(ui, "File");
+        field(ui, "Follows", if self.edit.is_some() { "off" } else { "on" });
+        field(ui, "Reloads", &self.reloads.to_string());
     }
 
     /// The strip over a view: its letter, its name, and how it is drawn.
@@ -627,6 +640,31 @@ mod tests {
         // A click on the ground beside it picks nothing.
         frame(&mut e, click(Pos2::new(x + 6.0, y + 6.0)));
         assert_eq!((e.picked, e.picked_name()), (None, None));
+    }
+
+    #[test]
+    fn readouts_too_tall_for_a_short_window_can_be_scrolled_to() {
+        let mut e = editor();
+        let ctx = egui::Context::default();
+        style(&ctx);
+        let screen = Rect::from_min_size(Pos2::ZERO, Vec2::new(1320.0, 480.0));
+        let mut run = |events: Vec<egui::Event>| {
+            let input = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
+            drop(ctx.run(input, |ctx| e.ui(ctx)));
+            e.right_reach
+        };
+        let [all, shown, down] = run(Vec::new());
+        assert!(all > shown + 50.0 && down == 0.0, "{all} of readouts in {shown} of panel");
+        // The wheel, over the right panel, brings the rest into view.
+        let over = Pos2::new(1320.0 - RIGHT_WIDTH / 2.0, 240.0);
+        let wheel = egui::Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Point,
+            delta: Vec2::new(0.0, -4000.0),
+            modifiers: egui::Modifiers::NONE,
+        };
+        run(vec![egui::Event::PointerMoved(over), wheel]);
+        let [all, shown, down] = run(Vec::new());
+        assert!((down - (all - shown)).abs() < 1.0, "scrolled {down} of {}", all - shown);
     }
 
     #[test]
