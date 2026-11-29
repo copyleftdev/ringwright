@@ -2359,6 +2359,7 @@ dependencies = [
  "png 0.17.16",
  "pollster",
  "ringwright-core",
+ "serde",
  "serde_json",
  "wgpu",
  "winit",

@@ -82,6 +82,7 @@ impl View {
 
 pub struct Editor {
     pub model: Model,
+    pub edit: Option<crate::edit::Session>,
     pub views: [View; 4],
     /// The view the buttons and keys act on: the last one the pointer was in.
     pub active: usize,
@@ -176,6 +177,7 @@ impl Editor {
         views[1].camera.parallel = parallel || look != Look::Iso;
         Editor {
             model,
+            edit: None,
             views,
             active: 1,
             single: None,
@@ -402,6 +404,10 @@ impl Editor {
     fn right(&mut self, ctx: &egui::Context) {
         let side = egui::SidePanel::right("right").exact_width(RIGHT_WIDTH).resizable(false);
         side.frame(panel()).show(ctx, |ui| {
+            if let Some(edit) = &mut self.edit {
+                heading(ui, "Edit Dimension", OCHRE);
+                edit.panel(ui);
+            }
             let m = &self.model;
             heading(ui, "Scene", OCHRE);
             field(ui, "Body", &m.title);
@@ -427,7 +433,7 @@ impl Editor {
             heading(ui, "Grid", GREEN);
             field(ui, "Spacing", &format!("{}", grid_step(m.radius)));
             heading(ui, "File", VIOLET);
-            field(ui, "Follows", "on");
+            field(ui, "Follows", if self.edit.is_some() { "off" } else { "on" });
             field(ui, "Reloads", &self.reloads.to_string());
         });
     }

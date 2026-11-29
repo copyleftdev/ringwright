@@ -175,6 +175,11 @@ impl App {
         }
     }
 
+    pub fn editing(mut editor: Editor, session: crate::edit::Session) -> App {
+        editor.edit = Some(session);
+        Self::new(PathBuf::new(), editor)
+    }
+
     fn title(&self) -> String {
         if self.editor.model.title.is_empty() {
             "Ringwright".to_string()
@@ -185,6 +190,9 @@ impl App {
 
     /// Reads the file again if it changed since it was last read.
     fn follow(&mut self) {
+        if self.editor.edit.is_some() {
+            return;
+        }
         if self.looked.elapsed() < WATCH_EVERY {
             return;
         }
@@ -238,6 +246,7 @@ impl App {
             }
         };
         let editor = &mut self.editor;
+        refresh_edit(editor, live);
         let raw = live.input.take_egui_input(&live.window);
         let mut output = live.panels.run(raw, |ctx| editor.ui(ctx));
         live.input
@@ -265,16 +274,37 @@ impl App {
         live.renderer.draw(&live.gpu, &target, &shot);
         live.paint_panels(&target, output);
         frame.present();
-        if again {
+        let visible = panes.iter().any(|pane| pane.rect[2] != 0 && pane.rect[3] != 0);
+        let applied_frame = editor
+            .edit
+            .as_mut()
+            .is_some_and(|edit| edit.observe_frame(visible) || edit.model_pending());
+        if again || applied_frame {
             live.window.request_redraw();
         }
         if editor.quit {
-            event_loop.exit();
+            editor.quit = false;
+            if !editor.edit.as_ref().is_some_and(crate::edit::Session::applying) {
+                event_loop.exit();
+            }
         }
         if !self.drawn {
             self.drawn = true;
             let ms = self.started.elapsed().as_secs_f64() * 1e3;
             eprintln!("ringwright-view: first frame {ms:.0} ms after start");
+        }
+    }
+}
+
+/// Upload the validated mesh before releasing the frame to egui.
+fn refresh_edit(editor: &mut Editor, live: &mut Live) {
+    if let Some(edit) = &mut editor.edit {
+        edit.poll();
+        if let Some(model) = edit.take_model() {
+            editor.model = model;
+            editor.picked = None;
+            editor.fit_all = true;
+            live.renderer.set_model(&live.gpu.device, &editor.model);
         }
     }
 }
@@ -298,9 +328,17 @@ impl ApplicationHandler for App {
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
         match &event {
-            WindowEvent::CloseRequested => return event_loop.exit(),
+            WindowEvent::CloseRequested => {
+                if !self.editor.edit.as_ref().is_some_and(crate::edit::Session::applying) {
+                    event_loop.exit();
+                }
+                return;
+            }
             WindowEvent::RedrawRequested => return self.draw(event_loop),
             WindowEvent::Resized(size) => {
+                if let Some(edit) = &mut self.editor.edit {
+                    edit.observe_frame(false);
+                }
                 if let Some(live) = &mut self.live {
                     live.resize(size.width, size.height);
                 }
@@ -319,6 +357,11 @@ impl ApplicationHandler for App {
     /// event, or until it is time to look at the file again.
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
         self.follow();
+        if let (Some(edit), Some(live)) = (&mut self.editor.edit, &self.live) {
+            if edit.poll() {
+                live.window.request_redraw();
+            }
+        }
         event_loop.set_control_flow(ControlFlow::WaitUntil(Instant::now() + WATCH_EVERY));
     }
 }

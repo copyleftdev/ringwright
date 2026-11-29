@@ -3,6 +3,7 @@
 //! changes.
 
 mod camera;
+mod edit;
 mod gpu;
 mod model;
 mod ui;
@@ -15,6 +16,9 @@ use std::time::Instant;
 const USAGE: &str = "\
 ringwright-view <file> [--look iso|front|top|right] [--no-edges] [--parallel]
                        [--image OUT.png [--size WxH]]
+
+ringwright-view --edit CLI STORE DOCUMENT BASE BACKEND PARAMETER CHECKS.json
+                 preview and apply one named dimension in a local document
 
   <file>          a scene written by `ringwright view`, or a Wavefront OBJ mesh
   --image OUT     draw one picture to a PNG file and exit; no window is opened
@@ -102,6 +106,19 @@ fn write_image(model: &model::Model, o: &Options, to: &Path) -> Result<(), Strin
 }
 
 fn run(argv: &[String]) -> Result<(), String> {
+    if let [flag, args @ ..] = argv {
+        if flag == "--edit" {
+            let session = edit::Session::open(args)?;
+            let editor = ui::Editor::new(
+                model::Model { radius: 1.0, ..model::Model::default() },
+                "Pinned preview".into(),
+                Look::Iso,
+                true,
+                false,
+            );
+            return window::run(window::App::editing(editor, session));
+        }
+    }
     let o = options(argv)?;
     let started = Instant::now();
     let model = model::load(&o.file)?;
