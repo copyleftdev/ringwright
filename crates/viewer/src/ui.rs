@@ -1,4 +1,4 @@
-//! The editor around the views: matte grey panels, bevelled buttons, four
+//! The editor around the views: dark flat panels, rounded controls, four
 //! lettered views. Every control does something; none is for show.
 
 use crate::camera::{Camera, Look};
@@ -10,44 +10,44 @@ const fn grey(v: u8) -> Color32 {
     Color32::from_rgb(v, v, v)
 }
 
-const PANEL: Color32 = grey(156);
-const FACE: Color32 = grey(172);
-const FACE_HOT: Color32 = grey(186);
-/// A button that is on: pressed in, and paler.
-const FACE_ON: Color32 = Color32::from_rgb(218, 212, 184);
-const LIGHT: Color32 = grey(218);
-const DARK: Color32 = grey(82);
-const INK: Color32 = grey(10);
-const FAINT: Color32 = grey(58);
-const FIELD: Color32 = grey(192);
-const BAR: Color32 = grey(128);
-const BAR_ACTIVE: Color32 = grey(190);
-const GAP: Color32 = grey(60);
-
-const VIOLET: Color32 = Color32::from_rgb(152, 136, 188);
-const GREEN: Color32 = Color32::from_rgb(122, 170, 142);
-const OCHRE: Color32 = Color32::from_rgb(204, 174, 108);
-const SALMON: Color32 = Color32::from_rgb(206, 140, 126);
-const BLUE: Color32 = Color32::from_rgb(124, 154, 194);
+/// Behind everything: the lines between views, and the bars along the top and bottom.
+const WINDOW: Color32 = grey(24);
+const PANEL: Color32 = grey(48);
+/// The strip that heads a group of controls.
+const SECTION: Color32 = grey(61);
+const FACE: Color32 = grey(84);
+const FACE_HOT: Color32 = grey(101);
+/// A button that is on, and whatever else is chosen: the one colour in the panels.
+const FACE_ON: Color32 = Color32::from_rgb(71, 114, 179);
+const INK: Color32 = grey(230);
+const FAINT: Color32 = grey(150);
+const FIELD: Color32 = grey(31);
+const BAR: Color32 = grey(40);
+const BAR_ACTIVE: Color32 = grey(56);
+const GAP: Color32 = WINDOW;
+/// The mark beside the name, and nothing else: the colour of a picked face.
+const MARK: Color32 = Color32::from_rgb(255, 122, 26);
+/// How far every corner is rounded.
+const ROUND: f32 = 4.0;
 
 const LEFT_WIDTH: f32 = 132.0;
 const RIGHT_WIDTH: f32 = 184.0;
-const ROW: f32 = 18.0;
-const BAR_HEIGHT: f32 = 18.0;
+const ROW: f32 = 20.0;
+const BAR_HEIGHT: f32 = 22.0;
 /// Width of the line between views.
-const SPLIT: f32 = 3.0;
+const SPLIT: f32 = 2.0;
 /// Points of scrolling that count as one notch of zoom.
 const SCROLL_PER_NOTCH: f32 = 50.0;
 
 /// The four views, in the order they are lettered: A and B on top, C and D
 /// below.
-const LETTERS: [(&str, Color32); 4] = [("A", VIOLET), ("B", GREEN), ("C", OCHRE), ("D", SALMON)];
+const LETTERS: [&str; 4] = ["A", "B", "C", "D"];
 
 fn text() -> FontId {
-    FontId::proportional(11.5)
+    FontId::proportional(12.0)
 }
 fn figures() -> FontId {
-    FontId::monospace(11.0)
+    FontId::monospace(11.5)
 }
 
 /// Whole pixels, for the graphics card.
@@ -103,72 +103,84 @@ pub struct Editor {
     pub pick_changed: bool,
 }
 
-/// The edges of a raised or sunken box.
-fn bevel(ui: &Ui, rect: Rect, raised: bool) {
-    let (lit, shadow) = if raised { (LIGHT, DARK) } else { (DARK, LIGHT) };
-    let p = ui.painter();
-    let (a, b, c, d) = (rect.left_top(), rect.right_top(), rect.right_bottom(), rect.left_bottom());
-    p.line_segment([a, b], Stroke::new(1.0_f32, lit));
-    p.line_segment([a, d], Stroke::new(1.0_f32, lit));
-    p.line_segment([d, c], Stroke::new(1.0_f32, shadow));
-    p.line_segment([b, c], Stroke::new(1.0_f32, shadow));
-}
-
-/// A bevelled button `width` wide. `on` draws it pressed in.
+/// A flat rounded button `width` wide. `on` draws it in the chosen colour.
 fn button(ui: &mut Ui, label: &str, on: bool, width: f32) -> bool {
     let (rect, response) = ui.allocate_exact_size(Vec2::new(width, ROW), Sense::click());
-    let down = on || response.is_pointer_button_down_on();
-    let face = match (on, response.hovered()) {
-        (true, _) => FACE_ON,
-        (false, true) => FACE_HOT,
-        (false, false) => FACE,
+    let face = match (on, response.hovered(), response.is_pointer_button_down_on()) {
+        (true, _, _) | (_, _, true) => FACE_ON,
+        (false, true, false) => FACE_HOT,
+        (false, false, false) => FACE,
     };
-    ui.painter().rect_filled(rect, 0.0, face);
-    bevel(ui, rect.shrink(0.5), !down);
-    let nudge = if down { Vec2::splat(1.0) } else { Vec2::ZERO };
-    ui.painter().text(rect.center() + nudge, Align2::CENTER_CENTER, label, text(), INK);
+    ui.painter().rect_filled(rect, ROUND, face);
+    let ink = if face == FACE_ON { Color32::WHITE } else { INK };
+    ui.painter().text(rect.center(), Align2::CENTER_CENTER, label, text(), ink);
     response.clicked()
 }
 
-/// The coloured strip that heads a group of controls.
-fn heading(ui: &mut Ui, label: &str, colour: Color32) {
-    ui.add_space(5.0);
-    let (rect, _) =
-        ui.allocate_exact_size(Vec2::new(ui.available_width(), ROW - 3.0), Sense::hover());
-    ui.painter().rect_filled(rect, 0.0, colour);
-    bevel(ui, rect.shrink(0.5), true);
-    let at = rect.left_center() + Vec2::new(5.0, 0.0);
+/// The strip that heads a group of controls: a small arrow and its name.
+fn heading(ui: &mut Ui, label: &str) {
+    ui.add_space(7.0);
+    let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), ROW), Sense::hover());
+    ui.painter().rect_filled(rect, ROUND, SECTION);
+    let tip = rect.left_center() + Vec2::new(10.0, 2.0);
+    let arrow = vec![tip + Vec2::new(-4.0, -4.0), tip + Vec2::new(4.0, -4.0), tip];
+    ui.painter().add(egui::Shape::convex_polygon(arrow, FAINT, Stroke::NONE));
+    let at = rect.left_center() + Vec2::new(20.0, 0.0);
     ui.painter().text(at, Align2::LEFT_CENTER, label, text(), INK);
-    ui.add_space(2.0);
+    ui.add_space(3.0);
 }
 
-/// A name and its value in a sunken field.
+/// A name and its value in a dark field.
 fn field(ui: &mut Ui, name: &str, value: &str) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), ROW), Sense::hover());
-    let at = rect.left_center() + Vec2::new(3.0, 0.0);
-    ui.painter().text(at, Align2::LEFT_CENTER, name, text(), INK);
-    let well = Rect::from_min_max(Pos2::new(rect.left() + 58.0, rect.top() + 1.0), rect.max);
-    ui.painter().rect_filled(well, 0.0, FIELD);
-    bevel(ui, well.shrink(0.5), false);
-    let at = well.right_center() - Vec2::new(4.0, 0.0);
+    let at = rect.left_center() + Vec2::new(4.0, 0.0);
+    ui.painter().text(at, Align2::LEFT_CENTER, name, text(), FAINT);
+    let well = Rect::from_min_max(Pos2::new(rect.left() + 62.0, rect.top() + 1.0), rect.max);
+    ui.painter().rect_filled(well, ROUND, FIELD);
+    let at = well.right_center() - Vec2::new(6.0, 0.0);
     ui.painter().with_clip_rect(well).text(at, Align2::RIGHT_CENTER, value, figures(), INK);
 }
 
-/// The look of everything that is not drawn by hand here.
+/// The look of everything that is not drawn by hand here: the controls of
+/// the dimension editor, which are egui's own.
 pub fn style(ctx: &egui::Context) {
-    let mut visuals = egui::Visuals::light();
+    let mut visuals = egui::Visuals::dark();
     visuals.panel_fill = PANEL;
     visuals.window_fill = PANEL;
+    visuals.extreme_bg_color = FIELD;
     visuals.override_text_color = Some(INK);
+    visuals.selection.bg_fill = FACE_ON;
+    visuals.selection.stroke = Stroke::new(1.0_f32, Color32::WHITE);
+    let round = egui::CornerRadius::same(4);
+    for (state, face) in [
+        (&mut visuals.widgets.noninteractive, PANEL),
+        (&mut visuals.widgets.inactive, FACE),
+        (&mut visuals.widgets.hovered, FACE_HOT),
+        (&mut visuals.widgets.active, FACE_ON),
+        (&mut visuals.widgets.open, FACE_HOT),
+    ] {
+        state.bg_fill = face;
+        state.weak_bg_fill = face;
+        state.corner_radius = round;
+        state.bg_stroke = Stroke::NONE;
+        state.fg_stroke = Stroke::new(1.0_f32, INK);
+        state.expansion = 0.0;
+    }
     ctx.set_visuals(visuals);
     ctx.style_mut(|style| {
         style.animation_time = 0.0;
         style.spacing.item_spacing = Vec2::new(2.0, 2.0);
+        style.spacing.button_padding = Vec2::new(8.0, 3.0);
     });
 }
 
 fn panel() -> egui::Frame {
-    egui::Frame::new().fill(PANEL).inner_margin(egui::Margin::same(4))
+    egui::Frame::new().fill(PANEL).inner_margin(egui::Margin::same(6))
+}
+
+/// The bars along the top and the bottom of the window.
+fn bar_frame() -> egui::Frame {
+    egui::Frame::new().fill(WINDOW).inner_margin(egui::Margin::symmetric(8, 4))
 }
 
 impl Editor {
@@ -228,7 +240,7 @@ impl Editor {
 
     /// What is known of the picked face.
     fn face(&mut self, ui: &mut Ui) {
-        heading(ui, "Face", GREEN);
+        heading(ui, "Face");
         let Some(hit) = self.picked else {
             let hint = if self.model.faces.is_empty() { "none in file" } else { "click one" };
             return field(ui, "Picked", hint);
@@ -318,31 +330,30 @@ impl Editor {
     }
 
     fn top(&self, ctx: &egui::Context) {
-        egui::TopBottomPanel::top("top").exact_height(24.0).frame(panel()).show(ctx, |ui| {
+        egui::TopBottomPanel::top("top").exact_height(24.0).frame(bar_frame()).show(ctx, |ui| {
             let rect = ui.max_rect();
-            bevel(ui, rect.expand(3.0), true);
-            let name = Rect::from_min_size(rect.min, Vec2::new(LEFT_WIDTH - 8.0, rect.height()));
-            ui.painter().rect_filled(name, 0.0, grey(48));
             let p = ui.painter();
-            p.text(name.center(), Align2::CENTER_CENTER, "RINGWRIGHT", text(), grey(230));
+            // A ring, for the name.
+            let mark = Pos2::new(rect.left() + 7.0, rect.center().y);
+            p.circle_stroke(mark, 5.0, Stroke::new(2.0_f32, MARK));
+            let name = Pos2::new(mark.x + 13.0, rect.center().y);
+            let named = p.text(name, Align2::LEFT_CENTER, "Ringwright", text(), INK);
             let title = if self.model.title.is_empty() { "untitled" } else { &self.model.title };
-            let at = Pos2::new(name.right() + 10.0, rect.center().y);
-            p.text(at, Align2::LEFT_CENTER, title, text(), INK);
+            let at = Pos2::new(named.right() + 14.0, rect.center().y);
+            p.text(at, Align2::LEFT_CENTER, title, text(), FAINT);
             p.text(rect.right_center(), Align2::RIGHT_CENTER, &self.file, text(), FAINT);
         });
     }
 
     fn bottom(&self, ctx: &egui::Context) {
-        egui::TopBottomPanel::bottom("status").exact_height(22.0).frame(panel()).show(ctx, |ui| {
+        let bar = egui::TopBottomPanel::bottom("status").exact_height(22.0).frame(bar_frame());
+        bar.show(ctx, |ui| {
             let rect = ui.max_rect();
-            let well = Rect::from_min_size(rect.min, Vec2::new(rect.width() * 0.4, rect.height()));
-            ui.painter().rect_filled(well, 0.0, FIELD);
-            bevel(ui, well.shrink(0.5), false);
-            let at = well.left_center() + Vec2::new(5.0, 0.0);
-            ui.painter().text(at, Align2::LEFT_CENTER, &self.status, text(), INK);
+            let p = ui.painter();
+            p.text(rect.left_center(), Align2::LEFT_CENTER, &self.status, text(), INK);
             let hint = "click pick    drag turn / slide    right-drag slide    scroll zoom    \
                         space one view    f frame    c copy name";
-            ui.painter().text(rect.right_center(), Align2::RIGHT_CENTER, hint, text(), FAINT);
+            p.text(rect.right_center(), Align2::RIGHT_CENTER, hint, text(), FAINT);
         });
     }
 
@@ -351,7 +362,7 @@ impl Editor {
         side.frame(panel()).show(ctx, |ui| {
             let full = ui.available_width();
             let half = (full - 2.0) / 2.0;
-            heading(ui, "View", VIOLET);
+            heading(ui, "View");
             let now = self.views[self.active].look;
             for pair in [[Look::Top, Look::Front], [Look::Right, Look::Iso]] {
                 ui.horizontal(|ui| {
@@ -378,7 +389,7 @@ impl Editor {
     }
 
     fn display(&mut self, ui: &mut Ui, full: f32, half: f32) {
-        heading(ui, "Display", GREEN);
+        heading(ui, "Display");
         let view = &mut self.views[self.active];
         for shade in [Shade::Shaded, Shade::Hidden, Shade::Wire] {
             if button(ui, shade.name(), view.shade == shade, full) {
@@ -396,8 +407,8 @@ impl Editor {
         if button(ui, "Parallel", view.camera.parallel, full) {
             view.camera.parallel = !view.camera.parallel;
         }
-        heading(ui, "Acting On", OCHRE);
-        let (letter, _) = LETTERS[self.active];
+        heading(ui, "Acting On");
+        let letter = LETTERS[self.active];
         field(ui, "View", &format!("{letter}  {}", self.views[self.active].look.name()));
     }
 
@@ -405,17 +416,17 @@ impl Editor {
         let side = egui::SidePanel::right("right").exact_width(RIGHT_WIDTH).resizable(false);
         side.frame(panel()).show(ctx, |ui| {
             if let Some(edit) = &mut self.edit {
-                heading(ui, "Edit Dimension", OCHRE);
+                heading(ui, "Edit Dimension");
                 edit.panel(ui);
             }
             let m = &self.model;
-            heading(ui, "Scene", OCHRE);
+            heading(ui, "Scene");
             field(ui, "Body", &m.title);
             field(ui, "Triangles", &m.triangles.to_string());
             field(ui, "Edges", &m.edges.to_string());
             self.face(ui);
             let m = &self.model;
-            heading(ui, "Extent", SALMON);
+            heading(ui, "Extent");
             let size = sub(m.high, m.low);
             for (axis, name) in ["X", "Y", "Z"].iter().enumerate() {
                 field(ui, &format!("Size {name}"), &format!("{:.3}", size[axis]));
@@ -423,16 +434,16 @@ impl Editor {
             for (axis, name) in ["X", "Y", "Z"].iter().enumerate() {
                 field(ui, name, &format!("{:.2} .. {:.2}", m.low[axis], m.high[axis]));
             }
-            heading(ui, "Camera", BLUE);
+            heading(ui, "Camera");
             let camera = &self.views[self.active].camera;
             field(ui, "Turn", &format!("{:.1}", camera.yaw.to_degrees()));
             field(ui, "Tilt", &format!("{:.1}", camera.pitch.to_degrees()));
             field(ui, "Distance", &format!("{:.2}", camera.distance));
             let kind = if camera.parallel { "parallel" } else { "perspective" };
             field(ui, "Lens", kind);
-            heading(ui, "Grid", GREEN);
+            heading(ui, "Grid");
             field(ui, "Spacing", &format!("{}", grid_step(m.radius)));
-            heading(ui, "File", VIOLET);
+            heading(ui, "File");
             field(ui, "Follows", if self.edit.is_some() { "off" } else { "on" });
             field(ui, "Reloads", &self.reloads.to_string());
         });
@@ -442,19 +453,18 @@ impl Editor {
     /// Clicking the letter shows that view alone; clicking the rest steps
     /// through the ways of drawing.
     fn bar(&mut self, ui: &mut Ui, at: usize, rect: Rect) {
-        let (letter, colour) = LETTERS[at];
-        let fill = if at == self.active { BAR_ACTIVE } else { BAR };
-        ui.painter().rect_filled(rect, 0.0, fill);
-        bevel(ui, rect.shrink(0.5), true);
-        let tab = Rect::from_min_size(rect.min, Vec2::new(22.0, rect.height()));
-        ui.painter().rect_filled(tab.shrink(1.0), 0.0, colour);
-        bevel(ui, tab.shrink(1.5), true);
-        ui.painter().text(tab.center(), Align2::CENTER_CENTER, letter, text(), INK);
+        let active = at == self.active;
+        ui.painter().rect_filled(rect, 0.0, if active { BAR_ACTIVE } else { BAR });
+        let tab = Rect::from_min_size(rect.min, Vec2::new(26.0, rect.height()));
+        let pill = tab.shrink2(Vec2::new(4.0, 3.0));
+        ui.painter().rect_filled(pill, ROUND, if active { FACE_ON } else { FACE });
+        let ink = if active { Color32::WHITE } else { INK };
+        ui.painter().text(pill.center(), Align2::CENTER_CENTER, LETTERS[at], text(), ink);
         let view = &self.views[at];
-        let name = Pos2::new(tab.right() + 6.0, rect.center().y);
+        let name = Pos2::new(tab.right() + 4.0, rect.center().y);
         ui.painter().text(name, Align2::LEFT_CENTER, view.look.name(), text(), INK);
-        let mode = rect.right_center() - Vec2::new(6.0, 0.0);
-        ui.painter().text(mode, Align2::RIGHT_CENTER, view.shade.name(), text(), INK);
+        let mode = rect.right_center() - Vec2::new(8.0, 0.0);
+        ui.painter().text(mode, Align2::RIGHT_CENTER, view.shade.name(), text(), FAINT);
         if ui.interact(tab, ui.id().with(("tab", at)), Sense::click()).clicked() {
             self.active = at;
             self.toggle_single();
@@ -502,7 +512,7 @@ impl Editor {
                 self.pick(at, place, body.shrink(1.0));
             }
         }
-        let edge = if at == self.active { grey(236) } else { GAP };
+        let edge = if at == self.active { FACE_ON } else { GAP };
         ui.painter().rect_stroke(body, 0.0, Stroke::new(1.0_f32, edge), egui::StrokeKind::Inside);
         let per_point = ui.ctx().pixels_per_point();
         let inner = body.shrink(1.0);

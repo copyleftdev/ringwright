@@ -136,8 +136,10 @@ impl Plane {
 
 /// Most lines of a grid in one direction.
 const GRID_LINES_MAX: usize = 96;
-const GRID_COLOUR: [f32; 4] = [0.105, 0.105, 0.105, 1.0];
-const GRID_AXIS_COLOUR: [f32; 4] = [0.035, 0.035, 0.035, 1.0];
+const GRID_COLOUR: [f32; 4] = [0.072, 0.072, 0.072, 1.0];
+/// The line of the grid along each axis of the frame: x red, y green, z blue.
+const GRID_AXIS_COLOURS: [[f32; 4]; 3] =
+    [[0.62, 0.035, 0.075, 1.0], [0.19, 0.50, 0.0, 1.0], [0.02, 0.21, 0.80, 1.0]];
 
 /// The spacing of grid lines for a body of this size: 1, 2 or 5 times a
 /// power of ten, so about ten lines cross the body.
@@ -152,8 +154,8 @@ pub fn grid_step(radius: f32) -> f32 {
 }
 
 /// Grid lines in a plane through the origin, on whole multiples of the
-/// spacing, covering the body with room to spare. The lines through the
-/// origin are darker.
+/// spacing, covering the body with room to spare. The line along each axis
+/// is in that axis's colour.
 pub fn grid(plane: Plane, center: V3, radius: f32) -> Vec<f32> {
     let step = grid_step(radius);
     let (u, v) = plane.axes();
@@ -175,7 +177,7 @@ pub fn grid(plane: Plane, center: V3, radius: f32) -> Vec<f32> {
             out.extend_from_slice(&a);
             out.extend_from_slice(&b);
             let on_axis = at.abs() < step * 0.25;
-            out.extend_from_slice(if on_axis { &GRID_AXIS_COLOUR } else { &GRID_COLOUR });
+            out.extend_from_slice(if on_axis { &GRID_AXIS_COLOURS[along] } else { &GRID_COLOUR });
             at += step;
             lines += 1;
         }
@@ -492,8 +494,20 @@ pub mod tests {
             // Every line lies in the plane, on a whole multiple of the spacing.
             let flat = 3 - plane.axes().0 - plane.axes().1;
             assert!(lines.iter().all(|l| l[flat] == 0.0 && l[3 + flat] == 0.0));
-            let dark = lines.iter().filter(|l| l[6] == GRID_AXIS_COLOUR[0]).count();
-            assert_eq!(dark, 2, "one darker line along each axis");
+            let coloured =
+                |l: &&[f32; SEGMENT_FLOATS]| GRID_AXIS_COLOURS.iter().any(|c| l[6..10] == c[..]);
+            assert_eq!(
+                lines.iter().filter(coloured).count(),
+                2,
+                "one coloured line along each axis"
+            );
+            // Each is in the colour of the axis it runs along.
+            for axis in [plane.axes().0, plane.axes().1] {
+                let runs = |l: &&[f32; SEGMENT_FLOATS]| {
+                    l[axis] != l[3 + axis] && l[6..10] == GRID_AXIS_COLOURS[axis][..]
+                };
+                assert_eq!(lines.iter().filter(runs).count(), 1, "axis {axis}");
+            }
         }
     }
 

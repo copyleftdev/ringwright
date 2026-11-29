@@ -56,7 +56,7 @@ fn draw(scene: &Path, image: &Path, extra: &[&str]) -> Option<Vec<[u8; 4]>> {
     Some(pixels.as_chunks::<4>().0.to_vec())
 }
 
-/// Brighter than this is a lit face; the grey ground and its grid are not.
+/// Brighter than this is a lit face; the dark ground and its grid are not.
 const LIT: u32 = 450;
 
 fn brightness(p: [u8; 4]) -> u32 {
@@ -74,7 +74,7 @@ fn a_block_is_drawn_lit_on_a_grey_ground_with_edges_along_its_outline() {
     let at = |pixels: &[[u8; 4]], x: usize, y: usize| pixels[y * 320 + x];
     let ground = at(&with_edges, 4, 4);
     let middle = at(&with_edges, 160, 120);
-    assert!((250..380).contains(&brightness(ground)), "the ground is grey: {ground:?}");
+    assert!((150..300).contains(&brightness(ground)), "the ground is dark grey: {ground:?}");
     assert!(brightness(middle) > LIT, "the top face is lit: {middle:?}");
     // Seen from above the box is twice as wide as tall, centred, and its
     // outline is drawn darker than its face.

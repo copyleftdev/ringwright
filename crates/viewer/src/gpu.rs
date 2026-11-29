@@ -7,8 +7,8 @@ use wgpu::util::DeviceExt;
 const DEPTH: wgpu::TextureFormat = wgpu::TextureFormat::Depth32Float;
 /// Samples taken for each pixel, so edges are smooth.
 const SAMPLES: u32 = 4;
-/// The matte grey behind a body, as the light it gives off.
-const GROUND: [f32; 4] = [0.138, 0.138, 0.138, 1.0];
+/// The dark grey behind a body, as the light it gives off.
+const GROUND: [f32; 4] = [0.047, 0.047, 0.047, 1.0];
 /// Floats in the values shared by a frame; `Frame` in the shader.
 const FRAME_FLOATS: usize = 32;
 /// Most views drawn in one frame.
