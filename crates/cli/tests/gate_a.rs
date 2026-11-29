@@ -2660,6 +2660,38 @@ fn two_plates(unit: &str, turns: Value, by: [f64; 3], checks: Value) -> String {
     .to_string()
 }
 
+/// A file named with no folder is written in the folder the command is run from, and the
+/// command says it succeeded. Its parent is the empty path, which names no directory to sync.
+#[test]
+fn a_file_named_without_a_folder_is_written_where_the_command_runs() {
+    for b in backends() {
+        let rig = Rig::new("bare-name", &b);
+        let here = rig.store.join("here");
+        std::fs::create_dir_all(&here).unwrap();
+        let assembly = json!({
+            "schema_version": 1, "name": "one", "unit": "mm",
+            "parts": [{ "name": "a", "document": "plate" }], "checks": [],
+        });
+        let mut child = Command::new(BIN)
+            .current_dir(&here)
+            .args(["--store", rig.store.to_str().unwrap(), "--backend", &b])
+            .args(["assemble", "--scene", "one.rwv", "-"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        child.stdin.take().unwrap().write_all(assembly.to_string().as_bytes()).unwrap();
+        let out = child.wait_with_output().unwrap();
+        let said: Value = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(
+            (out.status.code(), said["ok"].as_bool()),
+            (Some(0), Some(true)),
+            "[{b}] {said:#}"
+        );
+        assert!(here.join("one.rwv").metadata().unwrap().len() > 0, "[{b}] the scene is there");
+    }
+}
+
 #[test]
 fn parts_put_together_are_checked_against_each_other() {
     for b in backends() {
