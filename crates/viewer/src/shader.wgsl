@@ -39,9 +39,9 @@ fn face_vertex(
     return out;
 }
 
-const BODY: vec3<f32> = vec3<f32>(0.52, 0.55, 0.60);
-// The face that is picked: a warm yellow against the cool body.
-const PICKED: vec3<f32> = vec3<f32>(0.95, 0.66, 0.16);
+const BODY: vec3<f32> = vec3<f32>(0.55, 0.56, 0.58);
+// The face that is picked: orange against the grey body.
+const PICKED: vec3<f32> = vec3<f32>(1.0, 0.42, 0.04);
 
 @fragment
 fn face_fragment(in: FaceOut) -> @location(0) vec4<f32> {
@@ -60,7 +60,7 @@ fn face_fragment(in: FaceOut) -> @location(0) vec4<f32> {
     let sky = n.z * 0.5 + 0.5;
     let shine = pow(max(dot(n, normalize(l + to_eye)), 0.0), 48.0);
     let base = select(BODY, PICKED, picked);
-    let colour = base * (0.22 + 0.68 * diffuse + 0.10 * sky) + vec3<f32>(0.10 * shine);
+    let colour = base * (0.26 + 0.62 * diffuse + 0.12 * sky) + vec3<f32>(0.14 * shine);
     return vec4<f32>(colour, 1.0);
 }
 
