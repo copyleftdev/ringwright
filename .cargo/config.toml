@@ -1,0 +1,3 @@
+# occt-sys 7.8.1 ships CMake files that predate CMake 4's minimum policy version.
+[env]
+CMAKE_POLICY_VERSION_MINIMUM = "3.5"

@@ -1,0 +1,21 @@
+[package]
+name = "ringwright-view"
+description = "A small viewer for Ringwright bodies: opens a scene file, follows it as it changes."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ringwright-core = { path = "../core" }
+serde_json = { workspace = true }
+wgpu = "24"
+winit = "0.30"
+bytemuck = "1"
+pollster = "0.4"
+png = "0.17"
+egui = { version = "0.31", default-features = false, features = ["default_fonts"] }
+egui-wgpu = { version = "0.31", default-features = false }
+egui-winit = { version = "0.31", default-features = false, features = ["wayland", "x11", "clipboard"] }
+
+[lints]
+workspace = true

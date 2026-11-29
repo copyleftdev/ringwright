@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "document": "plate",
+  "base_revision": "r1",
+  "operations": [
+    {
+      "op": "set_parameter",
+      "id": "plate.width",
+      "value": 120,
+      "unit": "mm"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "valid_solid",
+      "body": "plate.body"
+    }
+  ]
+}

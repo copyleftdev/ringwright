@@ -1,0 +1,58 @@
+[
+  {
+    "id": "bracket",
+    "document": "angle-bracket",
+    "revision": "r2",
+    "triangles": 864,
+    "volume": 15617.654794430015,
+    "dimensions": [
+      41,
+      40,
+      40
+    ],
+    "valid": true,
+    "export_valid": true
+  },
+  {
+    "id": "flange",
+    "document": "hero-flange",
+    "revision": "r2",
+    "triangles": 2952,
+    "volume": 21130.352188044948,
+    "dimensions": [
+      60.0,
+      60.0,
+      24.0
+    ],
+    "valid": true,
+    "export_valid": true
+  },
+  {
+    "id": "heatsink",
+    "document": "hero-heatsink",
+    "revision": "r2",
+    "triangles": 140,
+    "volume": 40599.99999999998,
+    "dimensions": [
+      70.0,
+      45.0,
+      29.0
+    ],
+    "valid": true,
+    "export_valid": true
+  },
+  {
+    "id": "funnel",
+    "document": "hero-funnel",
+    "revision": "r2",
+    "triangles": 5856,
+    "volume": 8915.839950887837,
+    "dimensions": [
+      60.0,
+      55.0,
+      60.0
+    ],
+    "valid": true,
+    "export_valid": true
+  }
+]

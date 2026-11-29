@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "document": "hero-funnel",
+  "base_revision": "r1",
+  "operations": [
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "section",
+        "version": 1,
+        "type": "sketch",
+        "points": {
+          "a": [
+            5,
+            0
+          ],
+          "b": [
+            7,
+            0
+          ],
+          "c": [
+            7,
+            22
+          ],
+          "d": [
+            30,
+            55
+          ],
+          "e": [
+            28,
+            55
+          ],
+          "f": [
+            5,
+            22
+          ]
+        },
+        "constraints": [
+          {
+            "c": "fix",
+            "p": "a",
+            "at": [
+              5,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "b",
+            "at": [
+              7,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "c",
+            "at": [
+              7,
+              22
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "d",
+            "at": [
+              30,
+              55
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "e",
+            "at": [
+              28,
+              55
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "f",
+            "at": [
+              5,
+              22
+            ]
+          }
+        ],
+        "offset": 0,
+        "profiles": {
+          "outline": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "funnel",
+        "version": 1,
+        "type": "revolve",
+        "profile": {
+          "feature": "section",
+          "role": "outline",
+          "expect": 1
+        },
+        "axis": "y"
+      }
+    },
+    {
+      "op": "set_name",
+      "name": "body",
+      "reference": {
+        "feature": "funnel",
+        "role": "body",
+        "expect": 1
+      }
+    },
+    {
+      "op": "add_output",
+      "output": {
+        "id": "part.step",
+        "kind": "step",
+        "source": "body"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "kind": "valid_solid",
+      "body": "body"
+    }
+  ]
+}

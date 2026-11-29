@@ -1,0 +1,861 @@
+{
+  "nist_ctc_01_asme1_ap203.stp": {
+    "area": 807968.5579244738,
+    "faces": 139,
+    "imported": true,
+    "instances": 17160,
+    "pmi": {
+      "annotations": 21,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "a3058f47323c7e0e24249eeaa19939867e66b243058805f67cd1b93c41f6c806",
+    "surface_kinds": {
+      "cone": 2,
+      "cylinder": 57,
+      "plane": 80
+    },
+    "volume": 14642823.50484657
+  },
+  "nist_ctc_01_asme1_ap242-e1.stp": {
+    "area": 807080.8221618008,
+    "faces": 117,
+    "imported": true,
+    "instances": 4350,
+    "pmi": {
+      "annotations": 23,
+      "datum_features": 3,
+      "datums": 3,
+      "dimensions": 12,
+      "tessellated_solids": 0,
+      "tolerances": 12
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "85a5752da05f53c456ca3a9e038c90358e1d5a3141d1f0d6e5f0970f2356e821",
+    "surface_kinds": {
+      "cone": 4,
+      "cylinder": 57,
+      "plane": 56
+    },
+    "volume": 14644823.285159476
+  },
+  "nist_ctc_01_asme1_rd.stp": {
+    "area": 807968.5579244738,
+    "faces": 139,
+    "imported": true,
+    "instances": 5325,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "e081d518484d5c708c6729353237f94a7d97da2b74a10d60d4c0d146d67a5855",
+    "surface_kinds": {
+      "cone": 2,
+      "cylinder": 57,
+      "plane": 80
+    },
+    "volume": 14642823.50484657
+  },
+  "nist_ctc_02_asme1_ap203.stp": {
+    "area": 2481835.591889483,
+    "faces": 487,
+    "imported": true,
+    "instances": 46100,
+    "pmi": {
+      "annotations": 46,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "ae0049980cb11cb224447e1738b499d8e1c79423782b7a8e8489a4d5316660cc",
+    "surface_kinds": {
+      "cone": 82,
+      "cylinder": 224,
+      "plane": 129,
+      "sphere": 24,
+      "spline": 28
+    },
+    "volume": 47101094.97188122
+  },
+  "nist_ctc_02_asme1_ap242-e2.stp": {
+    "area": 2480623.9991768165,
+    "faces": 635,
+    "imported": true,
+    "instances": 22304,
+    "pmi": {
+      "annotations": 46,
+      "datum_features": 6,
+      "datums": 10,
+      "dimensions": 7,
+      "tessellated_solids": 0,
+      "tolerances": 29
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "99a0a2079ddeb64d05c2432cbe931fa17c89da60d8b0bcb0b11bd0ed94fa2e68",
+    "surface_kinds": {
+      "cone": 158,
+      "cylinder": 314,
+      "plane": 105,
+      "sphere": 24,
+      "spline": 34
+    },
+    "volume": 47106842.25289927
+  },
+  "nist_ctc_02_asme1_rc.stp": {
+    "area": 2481842.353512038,
+    "faces": 663,
+    "imported": true,
+    "instances": 20822,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "e6df6d0ed68fd8a91bd3f8360c7047f2af3d61068b89050d84423fe8ddb93bcf",
+    "surface_kinds": {
+      "cone": 158,
+      "cylinder": 318,
+      "plane": 129,
+      "sphere": 24,
+      "spline": 34
+    },
+    "volume": 47100608.41708247
+  },
+  "nist_ctc_03_asme1_ap203.stp": {
+    "area": 354978.6054015187,
+    "faces": 139,
+    "imported": true,
+    "instances": 25922,
+    "pmi": {
+      "annotations": 29,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "294444aadbe1b427013250cd07ece07d9e6b6c718ebd570622deccf5702178de",
+    "surface_kinds": {
+      "cylinder": 53,
+      "plane": 86
+    },
+    "volume": 331938.27211818215
+  },
+  "nist_ctc_03_asme1_ap242-e2.stp": {
+    "area": 354787.6501753442,
+    "faces": 120,
+    "imported": true,
+    "instances": 5920,
+    "pmi": {
+      "annotations": 29,
+      "datum_features": 6,
+      "datums": 6,
+      "dimensions": 10,
+      "tessellated_solids": 0,
+      "tolerances": 21
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "196b665776e759282f80fc8fb27d7bceb995df77cf78b7ce48347535a4d6cb5f",
+    "surface_kinds": {
+      "cylinder": 58,
+      "plane": 62
+    },
+    "volume": 332122.9076266069
+  },
+  "nist_ctc_03_asme1_rc.stp": {
+    "area": 354978.6054015187,
+    "faces": 139,
+    "imported": true,
+    "instances": 5560,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "95a775b1acdbc34de11319cb83b4cf6c6fdd7de8cbfc4af2d0afe5d3565cfdf8",
+    "surface_kinds": {
+      "cylinder": 53,
+      "plane": 86
+    },
+    "volume": 331938.27211818215
+  },
+  "nist_ctc_04_asme1_ap203.stp": {
+    "area": 1023089.0038516338,
+    "faces": 405,
+    "imported": true,
+    "instances": 22759,
+    "pmi": {
+      "annotations": 23,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "d6d8f9b3439bb334b85b5c94edd613c02ccea2694407d9e79588991b068f1ebf",
+    "surface_kinds": {
+      "cone": 64,
+      "cylinder": 178,
+      "plane": 112,
+      "sphere": 22,
+      "torus": 29
+    },
+    "volume": 17518889.054742556
+  },
+  "nist_ctc_04_asme1_ap242-e1.stp": {
+    "area": 1022497.0962686253,
+    "faces": 483,
+    "imported": true,
+    "instances": 20456,
+    "pmi": {
+      "annotations": 27,
+      "datum_features": 8,
+      "datums": 8,
+      "dimensions": 10,
+      "tessellated_solids": 0,
+      "tolerances": 14
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "20b43b54ce25d4ed17cff794084c406e831c687f5b62471d3371eef33669e355",
+    "surface_kinds": {
+      "cone": 116,
+      "cylinder": 228,
+      "plane": 88,
+      "sphere": 22,
+      "torus": 29
+    },
+    "volume": 17519780.214921817
+  },
+  "nist_ctc_04_asme1_rd.stp": {
+    "area": 1023049.6778095495,
+    "faces": 517,
+    "imported": true,
+    "instances": 14668,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "cdb59a085a3364941b881f96b511265a7cb5f6e94180c4426bdc3025481f405a",
+    "surface_kinds": {
+      "cone": 116,
+      "cylinder": 238,
+      "plane": 112,
+      "sphere": 22,
+      "torus": 29
+    },
+    "volume": 17519087.918047648
+  },
+  "nist_ctc_05_asme1_ap203.stp": {
+    "area": 861242.6388786152,
+    "faces": 156,
+    "imported": true,
+    "instances": 15520,
+    "pmi": {
+      "annotations": 22,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "9df8bf141d5e5b50856021b7c209dea93393dd5406bf0e85ccc70bb15f7d70a2",
+    "surface_kinds": {
+      "cone": 13,
+      "cylinder": 67,
+      "plane": 62,
+      "sphere": 4,
+      "spline": 4,
+      "torus": 6
+    },
+    "volume": 12694910.077211054
+  },
+  "nist_ctc_05_asme1_ap242-e1.stp": {
+    "area": 861243.3490093279,
+    "faces": 156,
+    "imported": true,
+    "instances": 13394,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 2,
+      "datums": 4,
+      "dimensions": 6,
+      "tessellated_solids": 0,
+      "tolerances": 12
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "59bbc09a34621c03106e4c1b2a5bc909fdb67463117c16c4965ee7a6fe5c1521",
+    "surface_kinds": {
+      "cone": 13,
+      "cylinder": 67,
+      "plane": 62,
+      "sphere": 4,
+      "spline": 4,
+      "torus": 6
+    },
+    "volume": 12694917.589174429
+  },
+  "nist_ctc_05_asme1_rd.stp": {
+    "area": 861242.9452129974,
+    "faces": 208,
+    "imported": true,
+    "instances": 6681,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "5140b8f41fa1d0a069ea978e28c92a597f47220d0a11e667b79ff5f7c7243b86",
+    "surface_kinds": {
+      "cone": 26,
+      "cylinder": 100,
+      "plane": 62,
+      "sphere": 4,
+      "spline": 9,
+      "torus": 7
+    },
+    "volume": 12694921.719971258
+  },
+  "nist_ftc_06_asme1_ap242-e2.stp": {
+    "area": 283413.0572759827,
+    "faces": 187,
+    "imported": true,
+    "instances": 10034,
+    "pmi": {
+      "annotations": 67,
+      "datum_features": 6,
+      "datums": 10,
+      "dimensions": 24,
+      "tessellated_solids": 0,
+      "tolerances": 47
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "b87afb7f25adc0d44d12e182209d50f0b085b533c0742fb8ffd58f4c87403447",
+    "surface_kinds": {
+      "cone": 8,
+      "cylinder": 88,
+      "plane": 71,
+      "sphere": 8,
+      "torus": 12
+    },
+    "volume": 3323557.2221485157
+  },
+  "nist_ftc_06_asme1_rd.stp": {
+    "area": 283415.42287118715,
+    "faces": 144,
+    "imported": true,
+    "instances": 4992,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "5e30f0903f9470c14a98e70395ca005fe90bcd3fb704c381a80a69958838f169",
+    "surface_kinds": {
+      "cone": 4,
+      "cylinder": 58,
+      "plane": 71,
+      "sphere": 5,
+      "torus": 6
+    },
+    "volume": 3323546.0707782367
+  },
+  "nist_ftc_07_asme1_ap242-e2.stp": {
+    "area": 391371.23821155983,
+    "faces": 304,
+    "imported": true,
+    "instances": 17010,
+    "pmi": {
+      "annotations": 53,
+      "datum_features": 5,
+      "datums": 5,
+      "dimensions": 17,
+      "tessellated_solids": 0,
+      "tolerances": 43
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "aa8115c12e12a99cc439477cbfd222916f9ec629fbb3c9002b18e0c264c9a892",
+    "surface_kinds": {
+      "cone": 36,
+      "cylinder": 133,
+      "plane": 73,
+      "sphere": 18,
+      "spline": 20,
+      "torus": 24
+    },
+    "volume": 1726244.1484548796
+  },
+  "nist_ftc_07_asme1_rd.stp": {
+    "area": 391371.3474052197,
+    "faces": 269,
+    "imported": true,
+    "instances": 7792,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "a0bc551656780b26d7a0ee1beedbc07d43f41efa092f74f3c2d8383417f04481",
+    "surface_kinds": {
+      "cone": 28,
+      "cylinder": 106,
+      "plane": 73,
+      "sphere": 18,
+      "spline": 20,
+      "torus": 24
+    },
+    "volume": 1726247.5794745844
+  },
+  "nist_ftc_08_asme1_ap242-e1-tg.stp": {
+    "failure": "INVALID_GEOMETRY",
+    "imported": false,
+    "instances": 12630,
+    "pmi": {
+      "annotations": 60,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 2,
+      "tolerances": 0
+    },
+    "source_digest": "841a9ac51a32fe25b872f283b0b8770c77fee4e34adc8499f88a6e1bafd8e578"
+  },
+  "nist_ftc_08_asme1_ap242-e2.stp": {
+    "area": 191705.94061983473,
+    "faces": 247,
+    "imported": true,
+    "instances": 10072,
+    "pmi": {
+      "annotations": 52,
+      "datum_features": 11,
+      "datums": 11,
+      "dimensions": 10,
+      "tessellated_solids": 0,
+      "tolerances": 42
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "7b9283b4288d152fd181d76c39285d7c79fbba34fda1e14a41ac4a983f6d68b3",
+    "surface_kinds": {
+      "cylinder": 134,
+      "plane": 81,
+      "sphere": 20,
+      "torus": 12
+    },
+    "volume": 503633.0205733952
+  },
+  "nist_ftc_08_asme1_rc.stp": {
+    "area": 191687.87293576798,
+    "faces": 270,
+    "imported": true,
+    "instances": 7990,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "4b7011b0b86cf6301058aa954b76a9587d23478b6dee2660f4a80caf0dfe8b73",
+    "surface_kinds": {
+      "cylinder": 157,
+      "plane": 81,
+      "sphere": 20,
+      "torus": 12
+    },
+    "volume": 503592.17523569294
+  },
+  "nist_ftc_09_asme1_ap242-e1.stp": {
+    "area": 96614.23405163847,
+    "faces": 158,
+    "imported": true,
+    "instances": 11662,
+    "pmi": {
+      "annotations": 62,
+      "datum_features": 8,
+      "datums": 8,
+      "dimensions": 22,
+      "tessellated_solids": 0,
+      "tolerances": 52
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "f1215fe15a78085a9fa78dd81714caf774b59071be92580b04ebfdc19f52a1bd",
+    "surface_kinds": {
+      "cone": 8,
+      "cylinder": 88,
+      "plane": 62
+    },
+    "volume": 136445.1052300032
+  },
+  "nist_ftc_09_asme1_rd.stp": {
+    "area": 96614.23380062745,
+    "faces": 158,
+    "imported": true,
+    "instances": 5848,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "e29c09bd2d454601ff1a0d77c4c4ffaf2ed78eee71031ce49f7b7bb5a6d1d4e8",
+    "surface_kinds": {
+      "cone": 8,
+      "cylinder": 88,
+      "plane": 62
+    },
+    "volume": 136445.1048246618
+  },
+  "nist_ftc_10_asme1_ap242-e2.stp": {
+    "area": 48531.228587002515,
+    "faces": 264,
+    "imported": true,
+    "instances": 21230,
+    "pmi": {
+      "annotations": 91,
+      "datum_features": 11,
+      "datums": 11,
+      "dimensions": 26,
+      "tessellated_solids": 0,
+      "tolerances": 63
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "9d7711f48e81831c5d1838fdac5c11c0de1aa9b61f3c1d67930a7638b3b25e69",
+    "surface_kinds": {
+      "cone": 16,
+      "cylinder": 145,
+      "plane": 53,
+      "sphere": 10,
+      "spline": 1,
+      "torus": 39
+    },
+    "volume": 188318.0676716847
+  },
+  "nist_ftc_10_asme1_rb.stp": {
+    "area": 48531.240274126525,
+    "faces": 214,
+    "imported": true,
+    "instances": 6433,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "2bd726f9fe86aeb96ab517ce876e5696e7951310df5c4fbca36276d65879067b",
+    "surface_kinds": {
+      "cone": 8,
+      "cylinder": 103,
+      "plane": 53,
+      "sphere": 10,
+      "spline": 1,
+      "torus": 39
+    },
+    "volume": 188318.0525740382
+  },
+  "nist_ftc_11_asme1_ap242-e2.stp": {
+    "area": 5473.599173202969,
+    "faces": 42,
+    "imported": true,
+    "instances": 2032,
+    "pmi": {
+      "annotations": 14,
+      "datum_features": 2,
+      "datums": 2,
+      "dimensions": 6,
+      "tessellated_solids": 0,
+      "tolerances": 8
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "unsupported: #21: edge vertex is not on its B-spline curve",
+    "solids": 1,
+    "source_digest": "20a92edf514ae0989d556f9c7b9f065aed741cfbb361b7fe4cb7938a1eb5c232",
+    "surface_kinds": {
+      "cylinder": 12,
+      "plane": 26,
+      "torus": 4
+    },
+    "volume": 5135.05839356562
+  },
+  "nist_ftc_11_asme1_rb.stp": {
+    "area": 5474.478682976481,
+    "faces": 6,
+    "imported": true,
+    "instances": 164,
+    "pmi": {
+      "annotations": 0,
+      "datum_features": 0,
+      "datums": 0,
+      "dimensions": 0,
+      "tessellated_solids": 0,
+      "tolerances": 0
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "a5abfea460499dc31bc812aca68917948a117565fea4f5a080e36eb32f39650d",
+    "surface_kinds": {
+      "cylinder": 2,
+      "plane": 2,
+      "torus": 2
+    },
+    "volume": 5129.386136453696
+  },
+  "nist_stc_06_asme1_ap242-e3.stp": {
+    "area": 283414.45165781036,
+    "faces": 144,
+    "imported": true,
+    "instances": 11780,
+    "pmi": {
+      "annotations": 42,
+      "datum_features": 6,
+      "datums": 6,
+      "dimensions": 17,
+      "tessellated_solids": 0,
+      "tolerances": 41
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "71777c28da76da0e8a667e4cbe792d5f72c09b5c56440c9744d3d50ca96ecc8d",
+    "surface_kinds": {
+      "cone": 4,
+      "cylinder": 58,
+      "plane": 71,
+      "sphere": 5,
+      "torus": 6
+    },
+    "volume": 3323540.52029632
+  },
+  "nist_stc_07_asme1_ap242-e3.stp": {
+    "area": 391371.43627838575,
+    "faces": 304,
+    "imported": true,
+    "instances": 17470,
+    "pmi": {
+      "annotations": 42,
+      "datum_features": 3,
+      "datums": 5,
+      "dimensions": 39,
+      "tessellated_solids": 0,
+      "tolerances": 35
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "2dddf9b8894bc241f7ffddf3dc4502baa3d49c374e8784039d14b86473d54832",
+    "surface_kinds": {
+      "cone": 36,
+      "cylinder": 133,
+      "plane": 73,
+      "sphere": 18,
+      "spline": 20,
+      "torus": 24
+    },
+    "volume": 1726247.2810018477
+  },
+  "nist_stc_08_asme1_ap242-e3.stp": {
+    "area": 191687.87243340988,
+    "faces": 270,
+    "imported": true,
+    "instances": 11548,
+    "pmi": {
+      "annotations": 44,
+      "datum_features": 8,
+      "datums": 8,
+      "dimensions": 7,
+      "tessellated_solids": 0,
+      "tolerances": 37
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "64f24b914910ce8e20c9e4bd59637b4fd155715c7c7b51689466534ed7db1442",
+    "surface_kinds": {
+      "cylinder": 157,
+      "plane": 81,
+      "sphere": 20,
+      "torus": 12
+    },
+    "volume": 503592.1779373395
+  },
+  "nist_stc_09_asme1_ap242-e3.stp": {
+    "area": 96614.2338418366,
+    "faces": 125,
+    "imported": true,
+    "instances": 10393,
+    "pmi": {
+      "annotations": 58,
+      "datum_features": 8,
+      "datums": 8,
+      "dimensions": 22,
+      "tessellated_solids": 0,
+      "tolerances": 47
+    },
+    "round_trip_exact": true,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "737423afcb223b87d92a4ea7646a97d8d55fb21cc24ba2fb72b952336bcf1fad",
+    "surface_kinds": {
+      "cone": 4,
+      "cylinder": 59,
+      "plane": 62
+    },
+    "volume": 136445.10479207378
+  },
+  "nist_stc_10_asme1_ap242-e2.stp": {
+    "area": 48486.45962044357,
+    "faces": 256,
+    "imported": true,
+    "instances": 12073,
+    "pmi": {
+      "annotations": 68,
+      "datum_features": 9,
+      "datums": 9,
+      "dimensions": 27,
+      "tessellated_solids": 0,
+      "tolerances": 58
+    },
+    "round_trip_exact": false,
+    "second_reader": "read",
+    "second_reader_on_export": "read",
+    "solids": 1,
+    "source_digest": "fba4f46cab1ce1402362038036884631b4a41afe1c9efc5681d358c39db7ed5f",
+    "surface_kinds": {
+      "cone": 8,
+      "cylinder": 117,
+      "plane": 77,
+      "sphere": 10,
+      "spline": 1,
+      "torus": 43
+    },
+    "volume": 188312.81661762908
+  }
+}

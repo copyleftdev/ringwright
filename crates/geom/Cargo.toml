@@ -1,0 +1,22 @@
+[package]
+name = "ringwright-geom"
+description = "Geometry worker backends for Ringwright."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["truck"]
+truck = ["dep:truck-modeling", "dep:truck-meshalgo", "dep:truck-stepio"]
+occt = ["dep:ringwright-occt-bridge"]
+
+[dependencies]
+ringwright-core = { path = "../core" }
+serde_json = { workspace = true }
+truck-modeling = { version = "=0.6.0", optional = true }
+truck-meshalgo = { version = "=0.4.0", optional = true }
+truck-stepio = { version = "=0.3.0", optional = true }
+ringwright-occt-bridge = { path = "../occt-bridge", optional = true }
+
+[lints]
+workspace = true

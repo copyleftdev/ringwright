@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = ["crates/stepcheck", "crates/core", "crates/geom", "crates/cli", "crates/viewer"]
+exclude = ["crates/occt-bridge"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: a stored coordinate must read back bit for bit, or a revision
+# no longer matches the digest it was committed under.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+nalgebra = "0.33"
+
+# The rules in README.md "Engineering rules", enforced by `cargo clippy`.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+too_many_lines = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+cast_possible_wrap = "deny"
+let_underscore_must_use = "deny"
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "document": "hero-flange",
+  "base_revision": "r1",
+  "operations": [
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "disk",
+        "version": 1,
+        "type": "sketch",
+        "points": {
+          "a": [
+            30,
+            0
+          ],
+          "b": [
+            -30,
+            0
+          ],
+          "o": [
+            0,
+            0
+          ]
+        },
+        "constraints": [
+          {
+            "c": "fix",
+            "p": "a",
+            "at": [
+              30,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "b",
+            "at": [
+              -30,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "o",
+            "at": [
+              0,
+              0
+            ]
+          }
+        ],
+        "offset": 0,
+        "profiles": {
+          "outline": [
+            "a",
+            "b"
+          ]
+        },
+        "arcs": [
+          {
+            "from": "a",
+            "to": "b",
+            "center": "o"
+          },
+          {
+            "from": "b",
+            "to": "a",
+            "center": "o"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "base",
+        "version": 1,
+        "type": "extrude",
+        "profile": {
+          "feature": "disk",
+          "role": "outline",
+          "expect": 1
+        },
+        "depth": 6
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "neck",
+        "version": 1,
+        "type": "sketch",
+        "points": {
+          "a": [
+            15,
+            0
+          ],
+          "b": [
+            -15,
+            0
+          ],
+          "o": [
+            0,
+            0
+          ]
+        },
+        "constraints": [
+          {
+            "c": "fix",
+            "p": "a",
+            "at": [
+              15,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "b",
+            "at": [
+              -15,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "o",
+            "at": [
+              0,
+              0
+            ]
+          }
+        ],
+        "offset": 6,
+        "profiles": {
+          "outline": [
+            "a",
+            "b"
+          ]
+        },
+        "arcs": [
+          {
+            "from": "a",
+            "to": "b",
+            "center": "o"
+          },
+          {
+            "from": "b",
+            "to": "a",
+            "center": "o"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "hub",
+        "version": 1,
+        "type": "boss",
+        "target": {
+          "feature": "base",
+          "role": "body",
+          "expect": 1
+        },
+        "profile": {
+          "feature": "neck",
+          "role": "outline",
+          "expect": 1
+        },
+        "height": 18
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "bore",
+        "version": 1,
+        "type": "sketch",
+        "points": {
+          "o": [
+            0,
+            0
+          ]
+        },
+        "constraints": [
+          {
+            "c": "fix",
+            "p": "o",
+            "at": [
+              0,
+              0
+            ]
+          }
+        ],
+        "offset": 24,
+        "point_sets": {
+          "centers": [
+            "o"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "center_hole",
+        "version": 1,
+        "type": "hole_pattern",
+        "target": {
+          "feature": "hub",
+          "role": "body",
+          "expect": 1
+        },
+        "centers": {
+          "feature": "bore",
+          "role": "centers",
+          "expect": 1
+        },
+        "diameter": 20,
+        "depth": 24
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "bolt_positions",
+        "version": 1,
+        "type": "sketch",
+        "points": {
+          "p0": [
+            23.0,
+            0.0
+          ],
+          "p1": [
+            11.500000000000002,
+            19.918584287042087
+          ],
+          "p2": [
+            -11.499999999999995,
+            19.91858428704209
+          ],
+          "p3": [
+            -23.0,
+            2.8166876380389124e-15
+          ],
+          "p4": [
+            -11.50000000000001,
+            -19.918584287042084
+          ],
+          "p5": [
+            11.500000000000002,
+            -19.918584287042087
+          ]
+        },
+        "constraints": [
+          {
+            "c": "fix",
+            "p": "p0",
+            "at": [
+              23.0,
+              0.0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "p1",
+            "at": [
+              11.500000000000002,
+              19.918584287042087
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "p2",
+            "at": [
+              -11.499999999999995,
+              19.91858428704209
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "p3",
+            "at": [
+              -23.0,
+              2.8166876380389124e-15
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "p4",
+            "at": [
+              -11.50000000000001,
+              -19.918584287042084
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "p5",
+            "at": [
+              11.500000000000002,
+              -19.918584287042087
+            ]
+          }
+        ],
+        "offset": 6,
+        "point_sets": {
+          "centers": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "bolts",
+        "version": 1,
+        "type": "hole_pattern",
+        "target": {
+          "feature": "center_hole",
+          "role": "body",
+          "expect": 1
+        },
+        "centers": {
+          "feature": "bolt_positions",
+          "role": "centers",
+          "expect": 6
+        },
+        "diameter": 6,
+        "depth": 6
+      }
+    },
+    {
+      "op": "set_name",
+      "name": "body",
+      "reference": {
+        "feature": "bolts",
+        "role": "body",
+        "expect": 1
+      }
+    },
+    {
+      "op": "add_output",
+      "output": {
+        "id": "part.step",
+        "kind": "step",
+        "source": "body"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "kind": "valid_solid",
+      "body": "body"
+    }
+  ]
+}

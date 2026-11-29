@@ -1,0 +1,12 @@
+[package]
+name = "ringwright-stepcheck"
+description = "Independent second reader for exported STEP files. Shares no code with the engine or any geometry kernel."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+
+[lints]
+workspace = true

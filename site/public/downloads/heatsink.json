@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "document": "hero-heatsink",
+  "base_revision": "r1",
+  "operations": [
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "plate",
+        "version": 1,
+        "type": "sketch",
+        "points": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            70,
+            0
+          ],
+          "c": [
+            70,
+            45
+          ],
+          "d": [
+            0,
+            45
+          ]
+        },
+        "constraints": [
+          {
+            "c": "fix",
+            "p": "a",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "b",
+            "at": [
+              70,
+              0
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "c",
+            "at": [
+              70,
+              45
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "d",
+            "at": [
+              0,
+              45
+            ]
+          }
+        ],
+        "offset": 0,
+        "profiles": {
+          "outline": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "base",
+        "version": 1,
+        "type": "extrude",
+        "profile": {
+          "feature": "plate",
+          "role": "outline",
+          "expect": 1
+        },
+        "depth": 4
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "fin",
+        "version": 1,
+        "type": "sketch",
+        "points": {
+          "a": [
+            0,
+            4
+          ],
+          "b": [
+            70,
+            4
+          ],
+          "c": [
+            70,
+            6
+          ],
+          "d": [
+            0,
+            6
+          ]
+        },
+        "constraints": [
+          {
+            "c": "fix",
+            "p": "a",
+            "at": [
+              0,
+              4
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "b",
+            "at": [
+              70,
+              4
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "c",
+            "at": [
+              70,
+              6
+            ]
+          },
+          {
+            "c": "fix",
+            "p": "d",
+            "at": [
+              0,
+              6
+            ]
+          }
+        ],
+        "offset": 4,
+        "profiles": {
+          "outline": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "first_fin",
+        "version": 1,
+        "type": "boss",
+        "target": {
+          "feature": "base",
+          "role": "body",
+          "expect": 1
+        },
+        "profile": {
+          "feature": "fin",
+          "role": "outline",
+          "expect": 1
+        },
+        "height": 25
+      }
+    },
+    {
+      "op": "add_feature",
+      "feature": {
+        "id": "fins",
+        "version": 1,
+        "type": "pattern",
+        "target": {
+          "feature": "first_fin",
+          "role": "body",
+          "expect": 1
+        },
+        "of": {
+          "feature": "first_fin",
+          "role": "body",
+          "expect": 1
+        },
+        "layout": {
+          "kind": "linear",
+          "dx": 0,
+          "dy": 5,
+          "count": 8
+        }
+      }
+    },
+    {
+      "op": "set_name",
+      "name": "body",
+      "reference": {
+        "feature": "fins",
+        "role": "body",
+        "expect": 1
+      }
+    },
+    {
+      "op": "add_output",
+      "output": {
+        "id": "part.step",
+        "kind": "step",
+        "source": "body"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "kind": "valid_solid",
+      "body": "body"
+    }
+  ]
+}

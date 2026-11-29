@@ -1,0 +1,16 @@
+[package]
+name = "ringwright-core"
+description = "Ringwright document engine: command schema, parameters, sketch solver, references, revisions."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+nalgebra = { workspace = true }
+ringwright-stepcheck = { path = "../stepcheck" }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "ringwright"
+description = "Headless CLI for the Ringwright parametric CAD engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["truck"]
+truck = ["ringwright-geom/truck"]
+occt = ["ringwright-geom/occt"]
+
+[dependencies]
+ringwright-core = { path = "../core" }
+ringwright-geom = { path = "../geom", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_path_to_error = "0.1"
+
+[dev-dependencies]
+ringwright-stepcheck = { path = "../stepcheck" }
+
+[lints]
+workspace = true

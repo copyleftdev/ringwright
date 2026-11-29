@@ -1,0 +1,23 @@
+/target
+/.ringwright
+/corpus/*/download/
+/corpus/*/files/
+
+# Local work, data and agent state: never publish these.
+/.release/
+/.fastembed_cache/
+/.smesh-mcp/
+/.impeccable/
+/references/
+/PRODUCT.md
+/DESIGN.md
+/examples/angle-bracket/checks.json
+/examples/angle-bracket/export.json
+**/node_modules/
+/site/dist/
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store

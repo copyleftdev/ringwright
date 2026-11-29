@@ -1,0 +1,27 @@
+[package]
+name = "ringwright-occt-bridge"
+description = "Ringwright's own native bridge to Open CASCADE Technology."
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+build = "build.rs"
+
+[build-dependencies]
+cc = "1"
+occt-sys = "=7.8.1"
+
+# Same rules as the workspace, except that this crate is where `unsafe` lives.
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+too_many_lines = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+cast_possible_wrap = "deny"
+let_underscore_must_use = "deny"
