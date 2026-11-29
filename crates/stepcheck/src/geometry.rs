@@ -654,8 +654,8 @@ impl<'a> Model<'a> {
             return Ok(Curve::Ellipse { c, z, x, a, b });
         }
         if let Some(a) = inst.part("HYPERBOLA") {
-            let (c, z, x) = self
-                .axis2(a.get(1).and_then(Val::as_ref_id).ok_or_else(|| bad(id, "HYPERBOLA"))?)?;
+            let (c, z, x) =
+                self.axis2(a.get(1).and_then(Val::as_ref_id).ok_or_else(|| bad(id, "HYPERBOLA"))?)?;
             let axis =
                 |i: usize| a.get(i).and_then(Val::as_num).filter(|v| v.is_finite() && *v > 0.0);
             let (a, b) = axis(2).zip(axis(3)).ok_or_else(|| bad(id, "HYPERBOLA semi-axes"))?;
@@ -1147,8 +1147,7 @@ fn hyperbola_arc(
     };
     let (t1, t2) = (param(ends.0)?, param(ends.1)?);
     debug_assert!(n >= 1);
-    let mut out: Vec<V3> =
-        (0..=n).map(|k| at(t1 + (t2 - t1) * k as f64 / n as f64)).collect();
+    let mut out: Vec<V3> = (0..=n).map(|k| at(t1 + (t2 - t1) * k as f64 / n as f64)).collect();
     // The vertices are exact; keep them as they are written.
     if let Some(first) = out.first_mut() {
         *first = ends.0;

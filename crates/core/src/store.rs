@@ -106,9 +106,12 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> Res<()> {
     f.write_all(bytes).map_err(|e| io("write", &tmp, e))?;
     f.sync_all().map_err(|e| io("sync", &tmp, e))?;
     fs::rename(&tmp, path).map_err(|e| io("rename", path, e))?;
-    let dir = path
-        .parent()
-        .ok_or_else(|| Failure::internal(format!("{} has no parent", path.display())))?;
+    // A bare file name has an empty parent, which names no directory: it is the current one.
+    let dir = match path.parent() {
+        Some(parent) if parent.as_os_str().is_empty() => Path::new("."),
+        Some(parent) => parent,
+        None => return Err(Failure::internal(format!("{} has no parent", path.display()))),
+    };
     File::open(dir).and_then(|d| d.sync_all()).map_err(|e| io("sync", dir, e))
 }
 
