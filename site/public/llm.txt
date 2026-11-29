@@ -1,0 +1,28 @@
+# Ringwright
+
+> Ringwright is an experimental, open-source CAD engine for building editable 3D parts through JSON, a command-line tool, or MCP. Preview changes, measure the geometry, and export STEP files.
+
+This guide covers https://copyleftdev.github.io/ringwright/. The website presents precomputed CAD models; it does not run the engine in the browser. Model dimensions are chosen explicitly, not inferred from photographs. Operation support depends on the selected backend. Sampled checks have limits and do not guarantee manufacturing suitability.
+
+## Documentation
+
+- [Overview](https://copyleftdev.github.io/ringwright/index.md): What Ringwright does, installation, examples, and limitations.
+- [Complete text guide](https://copyleftdev.github.io/ringwright/llms-full.txt): Overview, README, and CLI/MCP usage in one file, generated from the repository during each build.
+- [Getting started](https://raw.githubusercontent.com/copyleftdev/ringwright/main/README.md): Install the CLI, edit the example plate, and export STEP.
+- [CLI and MCP guide](https://raw.githubusercontent.com/copyleftdev/ringwright/main/docs/usage.md): Transactions, backends, storage, viewer, and assistant configuration.
+- [Source repository](https://github.com/copyleftdev/ringwright): Authoritative source code and issue tracker.
+
+## Models and evidence
+
+- [Validation results](https://copyleftdev.github.io/ringwright/models/evidence.json): Solid and STEP validation results for the four showcased models.
+- [Bracket transaction](https://copyleftdev.github.io/ringwright/downloads/bracket.json): JSON instructions for the angle-bracket document.
+- [Flange transaction](https://copyleftdev.github.io/ringwright/downloads/flange.json): JSON instructions for the hero-flange document.
+- [Heat sink transaction](https://copyleftdev.github.io/ringwright/downloads/heatsink.json): JSON instructions for the hero-heatsink document.
+- [Funnel transaction](https://copyleftdev.github.io/ringwright/downloads/funnel.json): JSON instructions for the hero-funnel document.
+
+Create the document named in a transaction before applying it. The showcase transactions use the OCCT backend. Run `ringwright schema` to inspect the supported command and feature vocabulary.
+
+## Optional
+
+- [Testing guide](https://raw.githubusercontent.com/copyleftdev/ringwright/main/docs/testing.md): Development checks and optional corpus tests.
+- [Attribution](https://copyleftdev.github.io/ringwright/credits.html): Photo licenses, font credits, and demonstration details.
