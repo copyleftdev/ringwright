@@ -1,0 +1,99 @@
+name: Release binaries
+
+# A `v*` tag builds every platform and opens a draft release; a person publishes it.
+# Pull requests that touch the packaging, and manual runs, build without releasing.
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths: ['.github/workflows/release.yml', 'scripts/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-22.04 }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-22.04-arm }
+          - { target: aarch64-apple-darwin, runner: macos-latest }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel }
+    runs-on: ${{ matrix.runner }}
+    # Open CASCADE is compiled from source.
+    timeout-minutes: 180
+    env:
+      TARGET: ${{ matrix.target }}
+      # Build liblzma into the binary instead of linking whatever the runner has.
+      LZMA_API_STATIC: '1'
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install the toolchain
+        run: rustup toolchain install stable --profile minimal --target "$TARGET" && rustup default stable
+      - name: Check the tag matches the crate version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match version $version" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >>"$GITHUB_ENV"
+      - name: Build
+        run: cargo build --release --locked -p ringwright --features occt --target "$TARGET"
+      - name: Check it needs nothing the user has to install
+        run: |
+          bin="target/$TARGET/release/ringwright"
+          if [ "$RUNNER_OS" = Linux ]; then
+            # Only what every glibc distribution already has.
+            if readelf -d "$bin" | grep NEEDED |
+              grep -vE '\[(libstdc\+\+\.so\.6|libgcc_s\.so\.1|libm\.so\.6|libc\.so\.6|ld-linux[^]]*)\]'; then exit 1; fi
+            readelf -V "$bin" | grep -oE 'GLIBC(XX)?_[0-9.]+' | sort -Vu | awk -F_ '{ last[$1] = $0 } END { for (k in last) print "needs " last[k] }'
+          else
+            if otool -L "$bin" | tail -n +2 | grep -vE '^[[:space:]]+(/usr/lib/|/System/)'; then exit 1; fi
+          fi
+      - name: Package
+        run: python3 scripts/package.py "$TARGET" "$VERSION" "target/$TARGET/release/ringwright" dist
+      - name: Run the first edit from the package
+        run: |
+          mkdir unpacked
+          tar -xzf "dist/ringwright-$VERSION-$TARGET.tar.gz" -C unpacked
+          package="unpacked/ringwright-$VERSION-$TARGET"
+          scripts/smoke.sh "$package/ringwright" "$package/widen-plate.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksum
+        run: cd dist && sha256sum ./*.tar.gz | sed 's| \./| |' >SHA256SUMS && cat SHA256SUMS
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: dist/*.tar.gz
+      - name: Open a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes \
+            --title "Ringwright $GITHUB_REF_NAME" \
+            --notes "These builds include Open CASCADE Technology (LGPL 2.1 with exception; see OPEN_CASCADE.txt in the download). Linux builds need glibc 2.35 or newer (Ubuntu 22.04, Debian 12 or later). There is no Windows build yet."
